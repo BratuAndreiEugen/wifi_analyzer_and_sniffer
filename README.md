@@ -8,6 +8,10 @@ sudo ip link set wlxa8294888dcba down
 sudo iw dev wlxa8294888dcba set type monitor
 sudo ip link set wlxa8294888dcba up
 
+sudo ip link set wlxa8294888dcba down
+sudo iw dev wlxa8294888dcba set type managed
+sudo ip link set wlxa8294888dcba up
+
 If the interface of the app fails to run with an error like "couldn't connect to display...", run:
 xhost +local:root
 
