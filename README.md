@@ -1,19 +1,13 @@
-Do NOT run "sudo airmon-ng check kill", it will interfere with
-Network Manager and it may shut down your ethernet connection too, 
-which is used to connect remotely.
-
 Commands to set adapter in monitor mode:
+`sudo ip link set <adapter_name> down`
+`sudo iw dev <adapter_name> set type monitor`
+`sudo ip link set <adapter_name> up`
 
-sudo ip link set wlxa8294888dcba down
-sudo iw dev wlxa8294888dcba set type monitor
-sudo ip link set wlxa8294888dcba up
+Rollback:
+`sudo ip link set <adapter_name> down`
+`sudo iw dev <adapter_name> set type managed`
+`sudo ip link set <adapter_name> up`
 
-sudo ip link set wlxa8294888dcba down
-sudo iw dev wlxa8294888dcba set type managed
-sudo ip link set wlxa8294888dcba up
-
-If the interface of the app fails to run with an error like "couldn't connect to display...", run:
-xhost +local:root
 
 ### RadioTap (radiotap.org)
 
@@ -35,12 +29,6 @@ Byte 1:
 
 Byte 2:
 14 Protected
-
-### Management Frame
-AKM = Authentication Key Management
-
-### RSN - Robust Security Network
-
 
 ### struct types
 B - 1 byte (as int)
